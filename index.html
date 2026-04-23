@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Zheer Xasraw | Connect Hub</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: modern sans + display -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #0a0c12 0%, #0f1219 100%);
+      color: #eef2ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card container - permanent dark elegant */
+    .card {
+      max-width: 650px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(18, 22, 32, 0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 3rem;
+      padding: 2rem 2rem 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* header section: logo/avatar + name + tagline */
+    .profile {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* custom logo area: either ZH sign or user can replace with image */
+    .logo-circle {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #a78bfa, #3b82f6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    /* if an image is added later, it will cover properly */
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    /* ZH text sign (default) */
+    .zh-initials {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 3.2rem;
+      color: white;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      background: none;
+    }
+    
+    /* if image present, hide initials */
+    .logo-circle.has-image .zh-initials {
+      display: none;
+    }
+
+    .logo-circle:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 2.2rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #f0f2fe, #c7d2fe);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .tagline {
+      margin-top: 0.6rem;
+      font-weight: 500;
+      font-size: 1rem;
+      opacity: 0.8;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tagline i {
+      font-size: 0.9rem;
+    }
+
+    /* social links grid */
+    .links-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .social-item {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 2rem;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(4px);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
+    }
+
+    .social-item:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.28);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      pointer-events: none;  /* whole row is clickable */
+    }
+
+    .social-left i {
+      font-size: 1.9rem;
+      width: 36px;
+      text-align: center;
+    }
+
+    .social-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .platform-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .username {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      font-family: monospace;
+      letter-spacing: 0.3px;
+    }
+
+    .copy-btn {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #eef2ff;
+      padding: 0.45rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      pointer-events: auto;
+      z-index: 3;
+      position: relative;
+      backdrop-filter: blur(2px);
+    }
+
+    .copy-btn:hover {
+      background: #3b82f6;
+      color: white;
+      transform: scale(0.97);
+    }
+
+    .copy-btn i {
+      font-size: 0.8rem;
+      pointer-events: none;
+    }
+
+    /* WhatsApp special highlight */
+    .whatsapp-item .social-left i {
+      color: #25D366;
+    }
+    
+    /* toast notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #1f2937;
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* footer note */
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      margin-top: 2rem;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 1.5rem;
+      }
+      .social-left i {
+        font-size: 1.6rem;
+      }
+      .platform-name {
+        font-size: 0.9rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .logo-circle {
+        width: 90px;
+        height: 90px;
+      }
+      .zh-initials {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Profile Section: Logo (ZH sign / custom image ready) + Name + Tagline -->
+    <div class="profile">
+      <div class="logo-circle" id="logoContainer">
+        <!-- Default ZH sign, no image. If you want to add your own picture, just add an <img> tag inside this div and set a URL.
+             For convenience, we keep the ZH sign. To replace: uncomment img tag or set via JS. -->
+        <span class="zh-initials">ZH</span>
+        <!-- If you want to add a picture manually, replace the above span with an <img src="your-url.jpg" alt="Zheer"> -->
+      </div>
+      <h1>Zheer Xasraw</h1>
+      <div class="tagline">
+        <i class="fa-regular fa-paper-plane"></i> 
+        <span>connect with me on socials</span>
+      </div>
+    </div>
+
+    <div class="links-container" id="linksContainer">
+      <!-- 
+        ORDER as requested:
+        1. Instagram -> redirects to instagram.com/zhera991
+        2. TikTok -> updated username: zheera99 (new)
+        3. Facebook -> facebook.com/zhera991
+        4. Snapchat -> snapchat.com/add/z.musiala4
+        5. WhatsApp -> wa.me/7779300910
+        
+        Each row is clickable and opens respective social profile.
+        Copy button copies username or phone number.
+      -->
+      
+      <!-- Instagram -->
+      <div class="social-item" data-url="https://instagram.com/zhera991" data-clipboard="zhera991" data-platform="Instagram">
+        <div class="social-left">
+          <i class="fab fa-instagram" style="color: #E4405F;"></i>
+          <div class="social-info">
+            <div class="platform-name">Instagram</div>
+            <div class="username">@zhera991</div>
+          </div>
+        </div>
+        <button class="copy-btn" aria-label="Copy username"><i class="fa-regular fa-copy"></i> Copy</button>
+      </div>
+
+      <!-- TikTok (username updated to zheera99) -->
+      <div class="social-item" data-url="https://tiktok.com/@zheera99" data-clipboard="zheera99" data-platform="TikTok">
+        <div class="social-left">
+          <i class="fab fa-tiktok" style="color: #ffffff; text-shadow: 0 0 2px #25F4EE;"></i>
+          <div class="social-info">
+            <div class="platform-name">TikTok</div>
+            <div class="username">@zheera99</div>
+          </div>
+        </div>
+        <button class="copy-btn" aria-label="Copy username"><i class="fa-regular fa-copy"></i> Copy</button>
+      </div>
+
+      <!-- Facebook -->
+      <div class="social-item" data-url="https://facebook.com/zhera991" data-clipboard="zhera991" data-platform="Facebook">
+        <div class="social-left">
+          <i class="fab fa-facebook" style="color: #1877F2;"></i>
+          <div class="social-info">
+            <div class="platform-name">Facebook</div>
+            <div class="username">zhera991</div>
+          </div>
+        </div>
+        <button class="copy-btn" aria-label="Copy username"><i class="fa-regular fa-copy"></i> Copy</button>
+      </div>
+
+      <!-- Snapchat -->
+      <div class="social-item" data-url="https://www.snapchat.com/add/z.musiala4" data-clipboard="z.musiala4" data-platform="Snapchat">
+        <div class="social-left">
+          <i class="fab fa-snapchat-ghost" style="color: #FFFC00; text-shadow: 0 0 2px rgba(0,0,0,0.5);"></i>
+          <div class="social-info">
+            <div class="platform-name">Snapchat</div>
+            <div class="username">z.musiala4</div>
+          </div>
+        </div>
+        <button class="copy-btn" aria-label="Copy username"><i class="fa-regular fa-copy"></i> Copy</button>
+      </div>
+
+      <!-- WhatsApp (Phone Number) -->
+      <div class="social-item whatsapp-item" data-url="https://wa.me/7779300910" data-clipboard="777 930 0910" data-platform="WhatsApp">
+        <div class="social-left">
+          <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+          <div class="social-info">
+            <div class="platform-name">WhatsApp</div>
+            <div class="username">+777 930 0910</div>
+          </div>
+        </div>
+        <button class="copy-btn" aria-label="Copy phone number"><i class="fa-regular fa-copy"></i> Copy</button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fa-regular fa-hand-pointer"></i> tap any card → visit profile &nbsp;|&nbsp; <i class="fa-regular fa-copy"></i> copy username
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast-msg">
+    <i class="fa-regular fa-clipboard"></i> <span id="toastText">Copied!</span>
+  </div>
+
+  <script>
+    // ========== PURE DARK MODE (no toggle, no light mode) ==========
+    // The entire style is dark, no theme switching. just ensure body has consistent background.
+    // (already handled in CSS)
+    
+    // ----- COPY FUNCTIONALITY (copy username / number) with Toast -----
+    const toast = document.getElementById('toastMsg');
+    const toastTextSpan = document.getElementById('toastText');
+    let toastTimeout = null;
+
+    function showToast(message, platformName = '') {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      let displayMsg = platformName ? `${platformName} copied!` : (message || 'Copied!');
+      toastTextSpan.innerText = displayMsg;
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    async function copyToClipboard(text, platform) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`✓ ${platform} username copied`, platform);
+      } catch (err) {
+        // fallback for older browsers
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(`✓ ${platform} copied`, platform);
+      }
+    }
+
+    // Handle click on entire social-item (redirect) + copy button separately
+    const socialItems = document.querySelectorAll('.social-item');
+    
+    socialItems.forEach(item => {
+      const copyBtn = item.querySelector('.copy-btn');
+      const profileUrl = item.getAttribute('data-url');
+      
+      // Redirect to social media profile when clicking on the whole section (except copy button)
+      const redirectToProfile = (event) => {
+        // Prevent if click comes from copy button or its children
+        if (copyBtn && (event.target === copyBtn || copyBtn.contains(event.target))) {
+          return;
+        }
+        if (profileUrl) {
+          window.open(profileUrl, '_blank', 'noopener,noreferrer');
+        }
+      };
+      
+      item.addEventListener('click', redirectToProfile);
+      
+      // Copy button logic (stop propagation to avoid redirect)
+      if (copyBtn) {
+        copyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const clipboardValue = item.getAttribute('data-clipboard');
+          const platformName = item.getAttribute('data-platform') || 'Item';
+          if (clipboardValue) {
+            copyToClipboard(clipboardValue, platformName);
+          } else {
+            showToast('Nothing to copy', '');
+          }
+        });
+      }
+      
+      // Accessibility & visual feedback
+      item.style.cursor = 'pointer';
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (copyBtn && document.activeElement === copyBtn) return;
+          if (profileUrl) window.open(profileUrl, '_blank');
+        }
+      });
+    });
+    
+    // ========== CUSTOM LOGO: ZH sign (default) and image support ==========
+    // The default logo shows "ZH". If you want to add an image, you can either:
+    // 1. Uncomment the img tag inside .logo-circle manually in HTML (replace with your URL)
+    // 2. Or via JavaScript: provide a function to set image.
+    // 
+    // For flexibility: we add a simple detection: if there is an image inside .logo-circle later,
+    // hide the ZH text. Also provide a helper in case you want to update via dev tools or external.
+    // The requirement: "remove the robot logo make it a ZH sign or something like that or make it hold a picture ill put the url in my self in the file just add the code"
+    // So we provide both: default ZH sign, and you can replace the content by injecting an <img>.
+    
+    const logoDiv = document.getElementById('logoContainer');
+    // check if an image tag already exists? (none by default) If later user adds manually, adapt.
+    function adjustLogoDisplay() {
+      const existingImg = logoDiv.querySelector('img');
+      const zhSpan = logoDiv.querySelector('.zh-initials');
+      if (existingImg && zhSpan) {
+        zhSpan.style.display = 'none';
+        logoDiv.classList.add('has-image');
+      } else if (!existingImg && zhSpan) {
+        zhSpan.style.display = 'flex';
+        logoDiv.classList.remove('has-image');
+      }
+    }
+    
+    // You can set an image programmatically by calling this function with image URL.
+    // But per request, you said "ill put the url in my self in the file just add the code", so we provide a ready mechanism.
+    window.setZheerLogoImage = function(imageUrl) {
+      // remove existing ZH span or any previous image to avoid duplication
+      const oldImg = logoDiv.querySelector('img');
+      if (oldImg) oldImg.remove();
+      const zhElement = logoDiv.querySelector('.zh-initials');
+      if (zhElement) zhElement.style.display = 'none';
+      
+      const newImg = document.createElement('img');
+      newImg.src = imageUrl;
+      newImg.alt = "Zheer Xasraw";
+      newImg.style.width = "100%";
+      newImg.style.height = "100%";
+      newImg.style.objectFit = "cover";
+      logoDiv.appendChild(newImg);
+      logoDiv.classList.add('has-image');
+    };
+    
+    // Also observe if user manually adds img later (for dynamic changes)
+    const observer = new MutationObserver(() => {
+      adjustLogoDisplay();
+    });
+    observer.observe(logoDiv, { childList: true, subtree: true });
+    adjustLogoDisplay(); // initial check
+    
+    // Instructions on console for easy customization:
+    console.log('Zheer Hub | Dark mode only | ZH logo default. To add custom image: use setZheerLogoImage("https://your-image-url.jpg") or manually add <img> inside .logo-circle');
+    
+    // Also, ensure that the phone number copy respects formatting.
+    // All usernames verified: Instagram: zhera991, TikTok: zheera99 (updated), Facebook: zhera991, Snapchat: z.musiala4, WhatsApp number 777 930 0910.
+    
+    // Additional subtle: the 'ZH' sign is styled nicely, if you want to replace, simply edit the HTML directly or use function.
+    // Since light mode removed, no toggle remnants.
+  </script>
+</body>
+</html>
